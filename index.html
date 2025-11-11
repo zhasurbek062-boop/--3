@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Программалоо боюнча тест</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        margin: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #2b3a67;
+    }
+    .question {
+        background: #fff;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    button {
+        background: #2b3a67;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #1f2952;
+    }
+    #result {
+        background: #fff;
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+    }
+</style>
+</head>
+<body>
+
+<h1>💻 Программалоо боюнча тест</h1>
+
+<form id="quizForm">
+    <div id="quiz"></div>
+    <button type="button" onclick="checkAnswers()">Жоопторду текшерүү</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+const questions = [
+    {q: "1. Программалоо деген эмне?", a: "A", options: ["A) Компьютерге буйруктарды жазуу", "B) Оюн ойноо", "C) Сүрөт тартуу", "D) Интернетти колдонуу"]},
+    {q: "2. HTML эмнени билдирет?", a: "B", options: ["A) Hyperlinks Text Making Language", "B) HyperText Markup Language", "C) Home Tool Mark Language", "D) HighText Making Logic"]},
+    {q: "3. CSS эмнеге колдонулат?", a: "C", options: ["A) Маалымат базасы үчүн", "B) Сүрөттөрдү сактоо үчүн", "C) Веб беттин стилин өзгөртүү үчүн", "D) Вирус табуу үчүн"]},
+    {q: "4. JavaScript эмнени аткарат?", a: "A", options: ["A) Веб бетти интерактивдүү кылат", "B) Тексти форматтайт", "C) Файлдарды сактайт", "D) Компьютерди өчүрөт"]},
+    {q: "5. Программа кайсы тилде жазылат?", a: "B", options: ["A) Сүйлөө тилинде", "B) Программалоо тилинде", "C) Музыка тилинде", "D) Жөнөкөй текстте"]},
+    {q: "6. Алгоритм деген эмне?", a: "C", options: ["A) Файлдын аты", "B) Компьютер оюну", "C) Маселени чечүү кадамдары", "D) Программалоо тили"]},
+    {q: "7. Python кайсы багытта колдонулат?", a: "D", options: ["A) Тек гана оюндарда", "B) Тек гана HTML беттерде", "C) Сүрөт тартуу үчүн", "D) Көп тармакта: AI, веб, илим ж.б."]},
+    {q: "8. Веб-беттин негизи эмне?", a: "A", options: ["A) HTML", "B) Word", "C) Excel", "D) Paint"]},
+    {q: "9. Программалоодо 'bug' деген эмне?", a: "B", options: ["A) Туура жооп", "B) Ката", "C) Файлдын аты", "D) Жооп"]},
+    {q: "10. 'console.log()' эмнеге колдонулат?", a: "A", options: ["A) Маалыматты экранга чыгаруу", "B) Файлды ачуу", "C) Вебди жабуу", "D) Сүрөт тартуу"]},
+    {q: "11. Кайсы тил сервер тарабында иштейт?", a: "C", options: ["A) HTML", "B) CSS", "C) PHP", "D) Photoshop"]},
+    {q: "12. Программалоодо 'if' эмнени билдирет?", a: "A", options: ["A) Эгерде", "B) Кайра", "C) Баштоо", "D) Аяктоо"]},
+    {q: "13. Цикл деген эмне?", a: "C", options: ["A) Токтотуу процесси", "B) Бир жолу аткарылуучу код", "C) Кайталоо процесси", "D) Файлдын аты"]},
+    {q: "14. Компиляция деген эмне?", a: "B", options: ["A) Интернетти иштетүү", "B) Кодду машиналык тилге которуу", "C) Маалымат жүктөө", "D) Программаны өчүрүү"]},
+    {q: "15. HTMLде шилтеме түзүү үчүн кандай тег колдонулат?", a: "A", options: ["A) <a>", "B) <p>", "C) <img>", "D) <div>"]},
+    {q: "16. JavaScript'те өзгөрмө кантип жарыяланат?", a: "B", options: ["A) var;", "B) let name;", "C) print()", "D) echo"]},
+    {q: "17. HTML документ башталышы кандай?", a: "A", options: ["A) <!DOCTYPE html>", "B) <start>", "C) <html5>", "D) <header>"]},
+    {q: "18. 'function' деген эмне?", a: "C", options: ["A) Файлдын аты", "B) Текст форматы", "C) Белгилүү ишти аткаруучу код бөлүгү", "D) Тизмек"]},
+    {q: "19. Код деген эмне?", a: "A", options: ["A) Компьютер түшүнө турган буйруктар", "B) Оюн", "C) Видео", "D) Сүрөт"]},
+    {q: "20. Программалоону үйрөнүү үчүн эмне керек?", a: "D", options: ["A) Жөн гана компьютер", "B) Көп акча", "C) Убакыт жок", "D) Сабырдуулук жана машыгуу"]}
+];
+
+const quizContainer = document.getElementById("quiz");
+questions.forEach((q, index) => {
+    const div = document.createElement("div");
+    div.classList.add("question");
+    div.innerHTML = `<p><b>${q.q}</b></p>` +
+        q.options.map((opt, i) => {
+            const letter = String.fromCharCode(65 + i);
+            return `<label><input type='radio' name='q${index}' value='${letter}'> ${opt}</label><br>`;
+        }).join("");
+    quizContainer.appendChild(div);
+});
+
+function checkAnswers() {
+    let score = 0;
+    let incorrect = [];
+    questions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name='q${i}']:checked`);
+        if (selected) {
+            if (selected.value === q.a) {
+                score++;
+            } else {
+                incorrect.push(q.q);
+            }
+        } else {
+            incorrect.push(q.q);
+        }
+    });
+
+    const result = document.getElementById("result");
+    result.innerHTML = `<h3>Сиздин упайыңыз: ${score} / ${questions.length}</h3>`;
+    if (incorrect.length > 0) {
+        result.innerHTML += "<p><b>Туура эмес жооптор:</b></p><ul>" +
+            incorrect.map(q => `<li>${q}</li>`).join("") + "</ul>";
+    } else {
+        result.innerHTML += "<p>🎉 Бардык жооптор туура!</p>";
+    }
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
